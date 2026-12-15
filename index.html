@@ -105,12 +105,11 @@
   /* Espacio de imagen */
   figure { margin: 0; }
   .espacio-imagen {
-    border: 2px dashed var(--acento); border-radius: 16px; aspect-ratio: 4 / 3; min-height: 220px; overflow: hidden;
-    background: repeating-linear-gradient(45deg, var(--acento-claro) 0 14px, rgba(255,255,255,.55) 14px 28px);
-    color: var(--acento); display: flex; align-items: center; justify-content: center; text-align: center;
-    padding: 1.5rem; font: 600 1rem "Montserrat", sans-serif;
+    border: 2px solid var(--acento); border-radius: 16px; aspect-ratio: 4 / 3; min-height: 220px; overflow: hidden;
+    background: var(--acento-claro);
+    display: flex; align-items: center; justify-content: center; text-align: center;
   }
-  .espacio-imagen img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .espacio-imagen img { width: 100%; height: 100%; object-fit: cover; display: block; }
   figcaption { margin-top: .6rem; font-size: .85rem; color: var(--suave); }
 
   /* A */
@@ -219,7 +218,9 @@
           </div>
           <figure>
             <h3 class="subtitulo">Evidencia</h3>
-            <div class="espacio-imagen" role="img" aria-label="Espacio reservado para el mapa mental">[Aquí va la imagen del Mapa Mental]</div>
+            <div class="espacio-imagen">
+              <img src="mapa-mental.png" alt="Mapa mental de fundamentos antropológicos">
+            </div>
             <figcaption>Evidencia A · Mapa mental de fundamentos antropológicos.</figcaption>
           </figure>
         </div>
@@ -236,8 +237,10 @@
         <div class="dos-col">
           <p class="intro">La provincia de origen de un estudiante influye de manera profunda en su aprendizaje. Determina su lengua materna y la variedad de español que usa, las prácticas de crianza con las que creció y su forma de relacionarse con la autoridad de adultos y docentes. También marca los calendarios de vida (cosechas, pesca, fiestas, migraciones familiares) y los saberes previos con los que llega a la escuela. Conocer estos factores permite enseñar desde lo que el niño ya sabe y no desde lo que le falta.</p>
           <figure>
-            <div class="espacio-imagen" role="img" aria-label="Espacio reservado para la imagen de la sección B">[Aquí va la imagen de Diversidad Regional]</div>
-            <figcaption>Evidencia B · Imagen, mapa o fotografía de la diversidad regional.</figcaption>
+            <div class="espacio-imagen">
+              <img src="diversidad-regional.png" alt="Diversidad regional del Ecuador: Costa, Sierra y Amazonía">
+            </div>
+            <figcaption>Evidencia B · Imagen de la diversidad regional.</figcaption>
           </figure>
         </div>
         <div class="tabla-bloque">
@@ -272,8 +275,10 @@
             </ul>
           </div>
           <figure>
-            <div class="espacio-imagen" role="img" aria-label="Espacio reservado para la imagen de la sección C">[Aquí va la imagen del Docente como Etnógrafo]</div>
-            <figcaption>Evidencia C · Imagen o fotografía de observación en el aula.</figcaption>
+            <div class="espacio-imagen">
+              <img src="docente-etnografo.png" alt="Docente etnógrafo observando y escuchando a estudiantes diversos">
+            </div>
+            <figcaption>Evidencia C · Imagen de observación en el aula.</figcaption>
           </figure>
         </div>
 
