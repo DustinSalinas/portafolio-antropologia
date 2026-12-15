@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio Digital: Antropología y Educación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fondo: #f1f1e8;
+    --tarjeta: #fdfdf9;
+    --azul: #17323f;
+    --azul-2: #234a5c;
+    --oliva: #566427;
+    --oliva-claro: #e6ebd3;
+    --ocre: #b98339;
+    --ocre-claro: #f5ead3;
+    --tierra: #7a4e2d;
+    --selva: #2f6b5a;
+    --crema: #f6f0dd;
+    --texto: #26303a;
+    --suave: #5d666e;
+    --borde: #dcdfcd;
+    --sombra: 0 1px 2px rgba(23,50,63,.06), 0 12px 34px rgba(23,50,63,.10);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 1px 1px, rgba(86,100,39,.10) 1px, transparent 0) 0 0 / 22px 22px, var(--fondo);
+    color: var(--texto);
+    font-family: "Roboto", system-ui, sans-serif;
+    font-size: 1.05rem; line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: "Montserrat", system-ui, sans-serif; color: var(--azul); margin: 0; line-height: 1.2; }
+
+  /* Cabecera general */
+  .portada {
+    background: linear-gradient(135deg, var(--azul), var(--azul-2));
+    color: #f3efe0; padding: 2rem 1.25rem 2.2rem; position: relative;
+  }
+  .portada::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px;
+    background: repeating-linear-gradient(90deg, var(--ocre) 0 28px, #a8452f 28px 44px, var(--oliva) 44px 72px, #f3efe0 72px 80px);
+  }
+  .portada-in { max-width: 1100px; margin: 0 auto; }
+  .portada h1 { color: #fff; font-weight: 800; letter-spacing: -.02em; font-size: clamp(1.6rem, 4.5vw, 2.4rem); }
+  .portada p { margin: .5rem 0 0; color: #c9d6d6; }
+
+  /* Pestañas = páginas */
+  .tabs-barra { position: sticky; top: 0; z-index: 10; background: var(--azul); box-shadow: 0 4px 14px rgba(23,50,63,.25); }
+  .tabs { max-width: 1100px; margin: 0 auto; padding: .6rem 1.25rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+  .tab {
+    display: flex; align-items: center; gap: .7rem; width: 100%;
+    padding: .6rem .9rem; border: 1px solid rgba(255,255,255,.14); border-radius: 12px;
+    background: rgba(255,255,255,.05); color: #cdd8d8; cursor: pointer; text-align: left;
+    font: 600 .92rem/1.25 "Montserrat", sans-serif; transition: background .2s, color .2s, border-color .2s;
+  }
+  .tab:hover { background: rgba(255,255,255,.12); color: #fff; }
+  .tab .ins {
+    flex: none; width: 2rem; height: 2rem; border-radius: 9px; display: grid; place-items: center;
+    font-weight: 800; color: #fff;
+  }
+  .tab[data-p="a"] .ins { background: var(--oliva); }
+  .tab[data-p="b"] .ins { background: var(--ocre); }
+  .tab[data-p="c"] .ins { background: #3b7189; }
+  .tab[aria-selected="true"] { background: #fdfdf9; color: var(--azul); border-color: #fdfdf9; }
+  .tab small { display: block; font: 400 .75rem "Roboto", sans-serif; opacity: .75; }
+
+  /* Páginas */
+  main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  .pagina { --acento: var(--oliva); --acento-claro: var(--oliva-claro); }
+  #pagina-b { --acento: var(--ocre); --acento-claro: var(--ocre-claro); }
+  #pagina-c { --acento: var(--azul-2); --acento-claro: #dde8ee; }
+  .js .pagina { display: none; }
+  .js .pagina.activa { display: block; animation: entra .35s ease; }
+  .pagina + .pagina { margin-top: 2.5rem; }
+  @keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .hoja {
+    background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 24px;
+    box-shadow: var(--sombra); overflow: hidden;
+  }
+  .hoja-cab {
+    background: var(--acento); color: #fff; padding: clamp(1.5rem, 4vw, 2.4rem);
+    display: flex; align-items: center; gap: 1.2rem; position: relative;
+  }
+  .hoja-cab::after { content: ""; position: absolute; right: -40px; top: -60px; width: 200px; height: 200px; border-radius: 50%; border: 30px solid rgba(255,255,255,.10); }
+  .hoja-cab .letra {
+    flex: none; width: 3.6rem; height: 3.6rem; border-radius: 16px; background: rgba(255,255,255,.18);
+    display: grid; place-items: center; font: 800 1.9rem "Montserrat", sans-serif;
+  }
+  .hoja-cab h2 { color: #fff; font-size: clamp(1.35rem, 3.6vw, 2rem); font-weight: 700; letter-spacing: -.01em; position: relative; z-index: 1; }
+  .hoja-cuerpo { padding: clamp(1.5rem, 4vw, 2.8rem); }
+
+  .dos-col { display: grid; gap: 2rem; }
+  @media (min-width: 900px) { .dos-col { grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: start; } }
+
+  .subtitulo { font: 600 .95rem "Montserrat", sans-serif; color: var(--tierra); margin: 0 0 .9rem; display: flex; align-items: center; gap: .6rem; }
+  .subtitulo::after { content: ""; flex: 1; height: 1px; background: var(--borde); }
+
+  /* Espacio de imagen */
+  figure { margin: 0; }
+  .espacio-imagen {
+    border: 2px dashed var(--acento); border-radius: 16px; aspect-ratio: 4 / 3; min-height: 220px; overflow: hidden;
+    background: repeating-linear-gradient(45deg, var(--acento-claro) 0 14px, rgba(255,255,255,.55) 14px 28px);
+    color: var(--acento); display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 1.5rem; font: 600 1rem "Montserrat", sans-serif;
+  }
+  .espacio-imagen img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  figcaption { margin-top: .6rem; font-size: .85rem; color: var(--suave); }
+
+  /* A */
+  .concepto { padding-left: 1.1rem; border-left: 4px solid var(--oliva-claro); margin-bottom: 1.5rem; }
+  .concepto:last-child { margin-bottom: 0; }
+  .concepto h3 { font-size: 1.02rem; font-weight: 700; color: var(--oliva); margin-bottom: .35rem; }
+  .concepto p { margin: 0; max-width: 68ch; }
+
+  /* B */
+  .intro { margin: 0; max-width: 72ch; }
+  .tabla-bloque { margin-top: 2.5rem; }
+  .tabla-contenedor { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--borde); border-radius: 16px; background: #fff; }
+  table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: .98rem; }
+  th, td { padding: 1.05rem 1.25rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--borde); }
+  thead th { background: var(--azul); color: #f6f2e4; font: 600 .95rem "Montserrat", sans-serif; white-space: nowrap; border-bottom: 5px solid; }
+  thead th:nth-child(2) { border-bottom-color: var(--ocre); }
+  thead th:nth-child(3) { border-bottom-color: var(--oliva); }
+  thead th:nth-child(4) { border-bottom-color: var(--selva); }
+  tbody th { background: var(--oliva-claro); color: var(--azul); font: 600 .95rem "Montserrat", sans-serif; white-space: nowrap; width: 1%; }
+  tbody tr:nth-child(even) td { background: #f8f9f1; }
+  tbody tr:hover td { background: var(--ocre-claro); }
+  tbody tr:last-child > * { border-bottom: none; }
+  .nota-scroll { display: none; margin: .7rem 0 0; font-size: .85rem; color: var(--suave); }
+  @media (max-width: 760px) { .nota-scroll { display: block; } }
+
+  /* C */
+  .herramientas { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  .herramientas li { padding: .35rem .9rem; border-radius: 999px; background: var(--ocre-claro); color: var(--tierra); font: 600 .85rem "Montserrat", sans-serif; border: 1px solid #e6d3a8; }
+  .reflexion {
+    margin-top: 2.5rem; position: relative; background: var(--crema); border: 1px solid #e7dcb9; border-radius: 18px;
+    padding: clamp(1.5rem, 4vw, 2.6rem); padding-top: clamp(2.2rem, 4vw, 3rem); box-shadow: inset 6px 0 0 var(--ocre);
+  }
+  .reflexion::before { content: "“"; position: absolute; top: .2rem; left: 1.4rem; font: 800 4.5rem/1 "Montserrat", serif; color: var(--ocre); opacity: .45; }
+  .reflexion h3 { font-size: 1.25rem; font-weight: 700; color: var(--tierra); margin-bottom: 1.1rem; }
+  .reflexion p { margin: 0 0 1rem; max-width: 76ch; }
+  .reflexion p:last-child { margin: 0; }
+  .reflexion b { color: var(--azul); font-weight: 700; }
+
+  /* Navegación inferior entre páginas */
+  .pie-pagina { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+  .js .pie-pagina { display: flex; }
+  .pie-pagina:not(:has(button)) { display: none; }
+  .btn {
+    border: 1px solid var(--borde); background: var(--tarjeta); color: var(--azul); border-radius: 999px;
+    padding: .65rem 1.2rem; cursor: pointer; font: 600 .9rem "Montserrat", sans-serif; box-shadow: var(--sombra); transition: background .2s;
+  }
+  .btn:hover { background: var(--oliva-claro); }
+  .btn.sig { margin-left: auto; background: var(--azul); color: #fff; border-color: var(--azul); }
+  .btn.sig:hover { background: var(--azul-2); }
+  html:not(.js) .pie-pagina { display: none; }
+
+  footer { background: var(--azul); color: #b9c8c9; text-align: center; padding: 1.6rem 1.25rem; font-size: .9rem; }
+
+  .tab:focus-visible, .btn:focus-visible, .tabla-contenedor:focus-visible { outline: 3px solid var(--ocre); outline-offset: 3px; }
+  @media (max-width: 640px) {
+    body { font-size: 1rem; }
+    .tabs { gap: .4rem; padding: .5rem .6rem; }
+    .tab { flex-direction: column; align-items: flex-start; gap: .3rem; padding: .5rem .6rem; font-size: .78rem; }
+    .tab small { display: none; }
+    .hoja { border-radius: 18px; }
+    .hoja-cab .letra { width: 3rem; height: 3rem; font-size: 1.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .js .pagina.activa { animation: none; } html { scroll-behavior: auto; } }
+  @media print { .tabs-barra, .pie-pagina { display: none; } .js .pagina { display: block !important; } body { background: #fff; } .pagina { break-after: page; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="portada">
+  <div class="portada-in">
+    <h1>Antropología y educación en contextos diversos</h1>
+    <p>Portafolio digital: de la teoría cultural a la práctica en el aula ecuatoriana.</p>
+  </div>
+</header>
+
+<div class="tabs-barra">
+  <div class="tabs" role="tablist" aria-label="Páginas del portafolio">
+    <button class="tab" role="tab" data-p="a" id="tab-a" aria-controls="pagina-a" aria-selected="true"><span class="ins">A</span><span>Fundamentos<small>Antropológicos</small></span></button>
+    <button class="tab" role="tab" data-p="b" id="tab-b" aria-controls="pagina-b" aria-selected="false"><span class="ins">B</span><span>Diversidad<small>Regional en el Ecuador</small></span></button>
+    <button class="tab" role="tab" data-p="c" id="tab-c" aria-controls="pagina-c" aria-selected="false"><span class="ins">C</span><span>Docente<small>como Etnógrafo</small></span></button>
+  </div>
+</div>
+
+<main>
+
+  <!-- PÁGINA A -->
+  <article class="pagina activa" id="pagina-a" role="tabpanel" aria-labelledby="titulo-a">
+    <div class="hoja">
+      <div class="hoja-cab"><span class="letra" aria-hidden="true">A</span><h2 id="titulo-a">A) Fundamentos Antropológicos</h2></div>
+      <div class="hoja-cuerpo">
+        <div class="dos-col">
+          <div>
+            <div class="concepto">
+              <h3>Cultura</h3>
+              <p>Siguiendo a Clifford Geertz, la cultura es una red de significados que los seres humanos tejemos y en la que vivimos atrapados. No es un simple conjunto de costumbres: es el marco que nos permite interpretar lo que hacemos, lo que decimos y lo que los demás hacen. En el aula, cada gesto, silencio o forma de participar tiene un sentido que debe leerse en su contexto.</p>
+            </div>
+            <div class="concepto">
+              <h3>Enculturación</h3>
+              <p>Es el proceso por el cual una generación transmite a la siguiente los saberes, valores, lenguajes y formas de actuar de su grupo. Ocurre en la familia, la comunidad y la escuela, casi siempre de manera cotidiana. Cuando un estudiante llega a clase, ya trae años de enculturación que influyen en cómo aprende y se relaciona.</p>
+            </div>
+            <div class="concepto">
+              <h3>Relativismo cultural</h3>
+              <p>Consiste en comprender las prácticas de otros desde su propia lógica, sin juzgarlas con los parámetros de la cultura propia. No implica aprobarlo todo, sino detener el prejuicio para poder dialogar. Es la base de la interculturalidad: un encuentro entre saberes de igual dignidad.</p>
+            </div>
+          </div>
+          <figure>
+            <h3 class="subtitulo">Evidencia</h3>
+            <div class="espacio-imagen" role="img" aria-label="Espacio reservado para el mapa mental">[Aquí va la imagen del Mapa Mental]</div>
+            <figcaption>Evidencia A · Mapa mental de fundamentos antropológicos.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+    <div class="pie-pagina"><button class="btn sig" data-ir="b">Siguiente: Diversidad regional →</button></div>
+  </article>
+
+  <!-- PÁGINA B -->
+  <article class="pagina" id="pagina-b" role="tabpanel" aria-labelledby="titulo-b">
+    <div class="hoja">
+      <div class="hoja-cab"><span class="letra" aria-hidden="true">B</span><h2 id="titulo-b">B) Diversidad Regional en el Ecuador</h2></div>
+      <div class="hoja-cuerpo">
+        <div class="dos-col">
+          <p class="intro">La provincia de origen de un estudiante influye de manera profunda en su aprendizaje. Determina su lengua materna y la variedad de español que usa, las prácticas de crianza con las que creció y su forma de relacionarse con la autoridad de adultos y docentes. También marca los calendarios de vida (cosechas, pesca, fiestas, migraciones familiares) y los saberes previos con los que llega a la escuela. Conocer estos factores permite enseñar desde lo que el niño ya sabe y no desde lo que le falta.</p>
+          <figure>
+            <div class="espacio-imagen" role="img" aria-label="Espacio reservado para la imagen de la sección B">[Aquí va la imagen de Diversidad Regional]</div>
+            <figcaption>Evidencia B · Imagen, mapa o fotografía de la diversidad regional.</figcaption>
+          </figure>
+        </div>
+        <div class="tabla-bloque">
+          <h3 class="subtitulo">Evidencia: comparación regional</h3>
+          <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Tabla comparativa de Costa, Sierra y Amazonía">
+            <table>
+              <thead><tr><th scope="col">Aspecto</th><th scope="col">Costa</th><th scope="col">Sierra</th><th scope="col">Amazonía</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Lengua</th><td>Español costeño</td><td>Español andino y kichwa</td><td>Español y lenguas originarias</td></tr>
+                <tr><th scope="row">Aprendizaje</th><td>Imitación y oficios</td><td>Observación, chacra y minga</td><td>Observación en la selva</td></tr>
+                <tr><th scope="row">Desafío principal</th><td>Deserción y aulas sobrepobladas</td><td>Brecha rural-urbana</td><td>Acceso y educación bilingüe</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="nota-scroll">Desliza la tabla hacia los lados para ver todas las regiones.</p>
+        </div>
+      </div>
+    </div>
+    <div class="pie-pagina"><button class="btn" data-ir="a">← Anterior</button><button class="btn sig" data-ir="c">Siguiente: Docente etnógrafo →</button></div>
+  </article>
+
+  <!-- PÁGINA C -->
+  <article class="pagina" id="pagina-c" role="tabpanel" aria-labelledby="titulo-c">
+    <div class="hoja">
+      <div class="hoja-cab"><span class="letra" aria-hidden="true">C</span><h2 id="titulo-c">C) El Docente como Etnógrafo</h2></div>
+      <div class="hoja-cuerpo">
+        <div class="dos-col">
+          <div>
+            <p class="intro">La observación participante invita al docente a involucrarse en la vida del aula sin dejar de mirarla con atención: registrar qué hacen los niños, cómo se agrupan, qué preguntan y qué callan. La escucha activa complementa esa mirada, porque implica atender no solo las palabras sino los silencios, los acentos y los gestos, y devolver lo escuchado para confirmar que se lo ha entendido. En aulas diversas, ambas prácticas convierten al docente en un investigador de su propio grupo, que conoce antes de intervenir.</p>
+            <ul class="herramientas" aria-label="Herramientas del docente etnógrafo">
+              <li>Observación participante</li><li>Escucha activa</li><li>Saberes previos</li><li>Acuerdos de aula</li>
+            </ul>
+          </div>
+          <figure>
+            <div class="espacio-imagen" role="img" aria-label="Espacio reservado para la imagen de la sección C">[Aquí va la imagen del Docente como Etnógrafo]</div>
+            <figcaption>Evidencia C · Imagen o fotografía de observación en el aula.</figcaption>
+          </figure>
+        </div>
+
+        <div class="reflexion">
+          <h3>Reflexión: Un aula, cinco provincias, muchas culturas</h3>
+          <p>Imagino un aula de quinto grado con niños de Esmeraldas, Loja, Napo, Guayas y Bolívar. Antes de planificar cualquier contenido, dedicaría las primeras semanas a <b>observar</b>: cómo juega cada niño, con quién conversa, cuándo participa y cuándo prefiere guardar silencio. Notaría, por ejemplo, que quien viene de Napo aprende mirando con detenimiento antes de intervenir, mientras que un compañero guayasense se expresa con rapidez y soltura oral. Ninguna de estas formas es mejor; son aprendizajes distintos.</p>
+          <p>Después <b>valoraría sus saberes previos</b> y los traería al aula como recurso: pediría que cada niño cuente cómo se celebra una fiesta en su comunidad, qué se siembra o se pesca en su tierra, o qué palabras usa en casa para nombrar lo cotidiano. Un cuento de Esmeraldas, una medición con productos de la chacra bolivarense o un relato sobre el río en Napo pueden ser el punto de partida de una clase de lenguaje o de matemática.</p>
+          <p>Por último, construiríamos juntos los <b>acuerdos de aula</b>. En lugar de imponer normas, conversaríamos sobre cómo queremos tratarnos, cómo pedimos la palabra y cómo resolvemos los desacuerdos, incorporando las formas de respeto que cada niño trae de su hogar. Así, la diversidad deja de ser un obstáculo y se convierte en la base de una convivencia intercultural.</p>
+        </div>
+      </div>
+    </div>
+    <div class="pie-pagina"><button class="btn" data-ir="b">← Anterior</button></div>
+  </article>
+
+</main>
+
+<footer>Portafolio digital educativo · Antropología y diversidad cultural</footer>
+
+<script>
+  (function () {
+    var paginas = ['a', 'b', 'c'];
+    function mostrar(id, mover) {
+      if (paginas.indexOf(id) < 0) id = 'a';
+      paginas.forEach(function (p) {
+        var activa = p === id;
+        document.getElementById('pagina-' + p).classList.toggle('activa', activa);
+        document.getElementById('tab-' + p).setAttribute('aria-selected', activa);
+      });
+      try { history.replaceState(null, '', '#' + id); } catch (e) {}
+      if (mover) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('[data-p]').forEach(function (b) {
+      b.addEventListener('click', function () { mostrar(b.dataset.p, true); });
+    });
+    document.querySelectorAll('[data-ir]').forEach(function (b) {
+      b.addEventListener('click', function () { mostrar(b.dataset.ir, true); });
+    });
+    mostrar((location.hash || '#a').slice(1), false);
+  })();
+</script>
+</body>
+</html>
